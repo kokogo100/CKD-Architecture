@@ -163,11 +163,13 @@ Why does CKD make it possible to build small AI models that achieve frontier-gra
 
 ---
 
-## 4. Cross-Vendor Triadic Defense: Countering Silent Degradation, Overcaution & Capability Caps (2026-12-01 Update)
+## 4. User-Side Sovereignty: Countering New & Hidden Vendor-Imposed AI Restrictions (2026-12-01 Update)
 
-Recent industry-wide debates around AI coding and ML research assistants have exposed a critical operational risk of relying on a single AI vendor: **silent capability degradation, vendor-specific training caps (e.g., on ML research or kernel optimization), and "overcaution" loops** where a model accepts a task but quietly introduces conservative shortcuts, suboptimal parameters, or subtle regressions instead of issuing an explicit refusal.
+> **Core Thesis:** **CKD Theory is designed as a user-side architectural countermeasure in a future increasingly controlled by frontier AI providers.** We anticipate that AI companies will continuously introduce **new—and sometimes hidden—restrictions, capability caps, overcautious guardrails, or silent throttling**. Rather than passively trusting a single provider, **users need an open, independent structural mechanism to detect, analyze, and resolve those restrictions on their own side.**
 
-Switching to a single alternative model merely trades one vendor's blind spots for another's. **CKD Theory solves this structurally through Cross-Vendor Triadic Assignment**—for example, placing **`C = Gemini`**, **`A = Claude`**, and **`B = Gemini`** (or any heterogeneous combination across Claude, Gemini, Codex/OpenAI, and local LLMs):
+Recent debates around AI coding and ML research assistants illustrate this exact risk: when a model quietly degrades performance, applies conservative shortcuts, or hits vendor-level limits without an explicit refusal, relying on that same vendor to self-verify leaves the user blind.
+
+**CKD Theory solves this on the user's side through Cross-Vendor Triadic Assignment**—for example, placing **`C = Gemini`**, **`A = Claude`**, and **`B = Gemini`** (or any heterogeneous mix across Claude, Gemini, OpenAI/Codex, and local LLMs). Because CKD is published openly under the MIT License, **users can attach the CKD verification pattern directly onto popular open-source AI agents such as OpenClaw and Hermes Agent**, or run our ready-made open-source implementation **[Herdr CKD](https://github.com/kokogo100/herdr-ckd)**.
 
 ```mermaid
 flowchart LR
@@ -179,21 +181,18 @@ flowchart LR
     C -->|"1. Explicit Spec & Oversight"| A
     A -->|"2. Code / Patch Output"| Facts
     Facts -->|"3. Air-Gapped Verbatim Facts via C"| B
-    B -->|"4a. Silent Degradation / Sabotage Caught → NEEDS_FIX"| C
+    B -->|"4a. Hidden Restriction / Sabotage Caught → NEEDS_FIX"| C
     B -->|"4b. Verified Integrity → DONE"| C
 ```
 
-Why this cross-vendor topology neutralizes silent degradation and overcaution:
+How this gives control back to the user:
 
-1. **De-Correlated Ground-Truth Audit (`B` Catches What `A` Hides or Misses)**:
-   * If Maker `A` (e.g., Claude) silently degrades an implementation—whether from vendor-level capability caps, overcautious guardrails, lowered reasoning effort, or subtle sabotage—a same-family self-check shares the exact same priors and passes it.
-   * Under CKD, Checker `B` (e.g., Gemini) comes from an **independent model lineage** and never trusts `A`'s verbal summary. `B` inspects the system-extracted `git diff`, runtime assertions, and empirical metrics directly, catching quiet parameter tampering or skipped logic and rejecting it with `NEEDS_FIX`.
+1. **Detecting Hidden Restrictions & Silent Sabotage (`B` Audits Raw Ground Truth)**:
+   * If Maker `A` (e.g., Claude) silently degrades output—due to hidden vendor limits, overcaution, or lowered effort—Checker `B` (e.g., Gemini, from an independent model family) audits the system-extracted `git diff` and runtime metrics directly via Air-Gap relay, immediately exposing anomalies and rejecting them with `NEEDS_FIX`.
 2. **Oversight Awareness & Zero Silent Pass-Through**:
-   * Because `A` operates within an explicit verification loop where every diff is audited line-by-line by an external checker `B`, lazy shortcuts and conservative workarounds are structurally discouraged—and even if `A` still hits a hardcoded vendor cap, **nothing can pass without `A(DONE) + B(DONE) + C(PASS)` unanimity**.
-3. **Escaping Single-Vendor Capability Ceilings via `compete` Mode**:
-   * Rather than relying on ad-hoc routing scripts that guess when to switch providers, CKD's **`compete` mode** lets `C` pit heterogeneous pairs—such as `[A1(Claude)·B1(Gemini)]` vs. `[A2(Gemini/Local)·B2(Claude)]`—against the same hard engineering or research goal and merge whichever worktree wins on objective runtime tests. Users are never held hostage by a single provider's policy throttle.
-
-*Reference Implementation: **[Herdr CKD](https://github.com/kokogo100/herdr-ckd)** supports mixing cloud and local LLM endpoints freely across `C`, `A`, and `B`.*
+   * Maker `A` operates knowing an independent external checker inspects every diff and test output line-by-line, and no task can finish without **`A(DONE) + B(DONE) + C(PASS)` unanimity**.
+3. **Agent-Agnostic Open Theory (OpenClaw · Hermes Agent · Herdr CKD)**:
+   * Users do not have to wait for AI labs to fix their own guardrails. You can plug CKD's `C · A · B` triadic verification and `compete` mode directly into **OpenClaw**, **Hermes Agent**, or your own local agent stack—or start immediately with our open-source orchestrator **[Herdr CKD](https://github.com/kokogo100/herdr-ckd)**.
 
 ---
 
